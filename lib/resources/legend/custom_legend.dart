@@ -1,7 +1,8 @@
 import 'package:BrossScrum/resources/color/custom_color.dart';
 import 'package:flutter/material.dart';
 
-import '../../providers/home_screen/app/SummaryPage/summary_page_provider.dart';
+import '../../providers/User/home_screen/app/SummaryPage/summary_page_provider.dart';
+
 
 class PriorityLegend extends StatelessWidget {
   const PriorityLegend({super.key});

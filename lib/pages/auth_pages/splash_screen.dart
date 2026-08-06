@@ -1,8 +1,9 @@
-import 'package:BrossScrum/providers/splash_provider/splash_screen_provider.dart';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../providers/User/splash_provider/splash_screen_provider.dart';
+import '../User/intro/intro_page.dart';
 
-import '../intro/intro_page.dart';
 
 
 class SplashScreen extends StatefulWidget {

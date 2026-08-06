@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import '../../providers/home_screen/spaces/space_provider.dart';
+import '../../providers/User/home_screen/spaces/space_provider.dart';
 import '../color/custom_color.dart';
 import '../model/custom_model.dart';
 

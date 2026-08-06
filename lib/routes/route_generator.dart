@@ -1,33 +1,37 @@
-import 'package:BrossScrum/pages/account/account_screen_page/account_screen.dart';
-import 'package:BrossScrum/pages/account/give_feedback/give_feedback_page/give_feedback.dart';
-import 'package:BrossScrum/pages/account/notification_setting/do_not_disturb/do_not_disturb.dart';
-import 'package:BrossScrum/pages/account/notification_setting/notification_setting_page/notification_setting.dart';
-import 'package:BrossScrum/pages/account/settings/theme/theme_page.dart';
-import 'package:BrossScrum/pages/auth_pages/loginpage.dart';
-import 'package:BrossScrum/pages/home_screen/all_work/search_work_screen/search_screen.dart';
-import 'package:BrossScrum/pages/home_screen/dashboard/scrum/scrum_screen.dart';
-import 'package:BrossScrum/pages/home_screen/my_open_issue/my_open_issue_screen/my_open_issue.dart';
-import 'package:BrossScrum/pages/organization_page/organization_screen/organization_screen.dart';
+
 import 'package:BrossScrum/routes/app_route.dart';
 import 'package:flutter/material.dart';
 
-import '../pages/account/invite people/invite_people.dart';
-import '../pages/account/settings/manage_account/manage_account_page.dart';
-import '../pages/account/settings/settingsPage/settings.dart';
+
+import '../pages/User/account/account_screen_page/account_screen.dart';
+import '../pages/User/account/give_feedback/give_feedback_page/give_feedback.dart';
+import '../pages/User/account/invite people/invite_people.dart';
+import '../pages/User/account/notification_setting/do_not_disturb/do_not_disturb.dart';
+import '../pages/User/account/notification_setting/notification_setting_page/notification_setting.dart';
+import '../pages/User/account/settings/manage_account/manage_account_page.dart';
+import '../pages/User/account/settings/settingsPage/settings.dart';
+import '../pages/User/account/settings/theme/theme_page.dart';
+import '../pages/User/account/settings/theme/theme_page.dart';
+import '../pages/User/home_screen/all_work/filter_screen/filter_screen.dart';
+import '../pages/User/home_screen/all_work/search_work_screen/search_screen.dart';
+import '../pages/User/home_screen/create/create_screen.dart';
+import '../pages/User/home_screen/dashboard/dashboard_screen/dashboard.dart';
+import '../pages/User/home_screen/dashboard/scrum/scrum_screen.dart';
+import '../pages/User/home_screen/home/app/app_screen/app_screen.dart';
+import '../pages/User/home_screen/home/home_screen/homeScreen.dart';
+import '../pages/User/home_screen/my_open_issue/my_open_issue_screen/my_open_issue.dart';
+import '../pages/User/home_screen/notifications/notifications_page.dart';
+import '../pages/User/home_screen/spaces/create_space screen/create_space_screen.dart';
+import '../pages/User/home_screen/spaces/spaces_screen/spaces_screen.dart';
+import '../pages/User/intro/intro_page.dart';
+import '../pages/User/organization_page/create_organization/create_organization.dart';
+import '../pages/User/organization_page/organization_screen/organization_screen.dart';
+import '../pages/auth_pages/loginpage.dart';
 import '../pages/auth_pages/otp_page.dart';
 import '../pages/auth_pages/recovery_page.dart';
 import '../pages/auth_pages/reset_password_page.dart';
 import '../pages/auth_pages/signuppage.dart';
-import '../pages/home_screen/all_work/filter_screen/filter_screen.dart';
-import '../pages/home_screen/create/create_screen.dart';
-import '../pages/home_screen/dashboard/dashboard_screen/dashboard.dart';
-import '../pages/home_screen/home/app/app_screen/app_screen.dart';
-import '../pages/home_screen/home/home_screen/homeScreen.dart';
-import '../pages/home_screen/notifications/notifications_page.dart';
-import '../pages/home_screen/spaces/create_space screen/create_space_screen.dart';
-import '../pages/home_screen/spaces/spaces_screen/spaces_screen.dart';
-import '../pages/intro/intro_page.dart';
-import '../pages/organization_page/create_organization/create_organization.dart';
+import '../resources/navigation/admin_navigation_bar.dart';
 import '../resources/navigation/bottom_navi_bar.dart';
 
 
@@ -92,6 +96,8 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_)=> CreateOrganizationScreen());
       case AppRoute.resetpasswordscreen:
         return MaterialPageRoute(builder: (_)=> ResetPasswordPage());
+      case AppRoute.adminnavscreen:
+        return MaterialPageRoute(builder: (_)=>AdminNavigationBar());
         default:
           return _errorRoute();
     }

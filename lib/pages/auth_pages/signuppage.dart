@@ -1,9 +1,11 @@
-import 'package:BrossScrum/providers/auth_provider/auth_provider.dart';
+
 import 'package:BrossScrum/resources/color/custom_color.dart';
 import 'package:BrossScrum/resources/text_field/text_field.dart';
-import 'package:BrossScrum/routes/app_route.dart';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../providers/auth_provider/auth_provider.dart';
 
 
 class SignUpPage extends StatelessWidget {

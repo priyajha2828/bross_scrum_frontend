@@ -28,5 +28,6 @@ class AppRoute {
  static const String orgscreen = "/orgscreen";
   static const String createorgscreen ="/createorgscreen";
   static const String resetpasswordscreen = "/resetpaswwordscreen";
+  static const String adminnavscreen = "/adminnavscreen";
 
 }

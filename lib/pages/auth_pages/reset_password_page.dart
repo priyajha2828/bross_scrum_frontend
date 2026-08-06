@@ -1,10 +1,10 @@
 // reset_password_page.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import '../../../resources/color/custom_color.dart';
+import '../../../routes/app_route.dart';
 import '../../providers/auth_provider/auth_provider.dart';
-import '../../resources/color/custom_color.dart';
-import '../../routes/app_route.dart'; // adjust path to wherever AppRoute is defined
+
 
 class ResetPasswordPage extends StatelessWidget {
   const ResetPasswordPage({super.key});

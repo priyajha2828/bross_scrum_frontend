@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../providers/User/home_screen/dashboard/dashboard_screen/dashboard_provider.dart';
 import '../color/custom_color.dart';
-import '../../providers/home_screen/dashboard/dashboard_screen/dashboard_provider.dart';
 
 class DashboardSelectorSheet extends StatelessWidget {
   final DashboardsProvider provider;

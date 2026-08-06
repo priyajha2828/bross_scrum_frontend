@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:BrossScrum/resources/color/custom_color.dart';
-import '../../providers/home_screen/app/board/board_provider.dart';
+import '../../providers/User/home_screen/app/board/board_provider.dart';
 
 class BoardColumnCard extends StatelessWidget {
   final BoardColumn column;

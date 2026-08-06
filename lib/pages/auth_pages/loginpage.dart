@@ -1,10 +1,11 @@
-import 'package:BrossScrum/providers/auth_provider/auth_provider.dart';
+
 import 'package:BrossScrum/resources/color/custom_color.dart';
 import 'package:BrossScrum/resources/text_field/text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../resources/bottom/custom_bottom.dart';
-import '../../routes/app_route.dart';
+import '../../../routes/app_route.dart';
+import '../../providers/auth_provider/auth_provider.dart';
+
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -454,6 +455,18 @@ class LoginPage extends StatelessWidget {
                               },
                               child: Text(
                                 "org screen",
+                                style: TextStyle(
+                                  color: CustomColor.bross_scrum(context),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: (){
+                                Navigator.pushNamed(context, AppRoute.adminnavscreen);
+                              },
+                              child: Text(
+                                "admin dashbaord",
                                 style: TextStyle(
                                   color: CustomColor.bross_scrum(context),
                                   fontWeight: FontWeight.w500,

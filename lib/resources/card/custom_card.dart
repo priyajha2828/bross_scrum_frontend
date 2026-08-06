@@ -1,8 +1,8 @@
-import 'package:BrossScrum/providers/home_screen/app/SummaryPage/summary_page_provider.dart';
 import 'package:flutter/material.dart';
-import '../../providers/account_screen_provider/notification_settings_provider/donotdisturb_provider/donotdisturb_provider.dart';
-import '../../providers/home_screen/dashboard/dashboard_screen/dashboard_provider.dart';
-import '../../providers/home_screen/spaces/space_provider.dart';
+
+import '../../providers/User/account_screen_provider/notification_settings_provider/donotdisturb_provider/donotdisturb_provider.dart';
+import '../../providers/User/home_screen/app/SummaryPage/summary_page_provider.dart';
+import '../../providers/User/home_screen/spaces/space_provider.dart';
 import '../bar/custom_bar.dart';
 import '../color/custom_color.dart';
 import '../dropdown/custom_dropdown.dart';

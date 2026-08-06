@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../../providers/home_screen/app/SummaryPage/summary_page_provider.dart';
+import '../../providers/User/home_screen/app/SummaryPage/summary_page_provider.dart';
 import '../color/custom_color.dart';
 
 

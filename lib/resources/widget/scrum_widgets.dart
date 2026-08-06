@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../../providers/home_screen/dashboard/scrum/scrum_provider.dart';
+import '../../providers/User/home_screen/dashboard/scrum/scrum_provider.dart';
 import '../color/custom_color.dart';
 
 // ── Expandable Section ────────────────────────────────────────────────────────
