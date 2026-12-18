@@ -2,10 +2,11 @@ import 'dart:io';
 import 'package:BrossScrum/config/api_constant.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import '../../../services/dio_client.dart';
-import '../pages/User/organization_page/create_organization/organization_repository.dart';
-import '../providers/User/organization_provider/create_organization_provider.dart';
-import '../providers/User/organization_provider/organization_provider.dart';
+import 'dio_client.dart';
+import '../pages/organization/organization_page/create_organization/organization_repository.dart';
+import '../providers/organizations_provider/organization_provider/create_organization_provider.dart';
+import '../providers/organizations_provider/organization_provider/organization_provider.dart';
+
 
 
 class OrganizationApiRepository implements OrganizationRepository {

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../providers/User/organization_provider/create_organization_provider.dart';
-import '../../../../providers/User/organization_provider/organization_provider.dart';
+
+import '../../../../providers/organizations_provider/organization_provider/create_organization_provider.dart';
+import '../../../../providers/organizations_provider/organization_provider/organization_provider.dart';
 import '../../../../resources/color/custom_color.dart';
 import '../../../../resources/org/org_namefield.dart';
 import '../../../../resources/org/plan_tier_selector.dart';

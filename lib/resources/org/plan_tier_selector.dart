@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../pages/User/organization_page/create_organization/organization_enums.dart';
+
+import '../../pages/organization/organization_page/create_organization/organization_enums.dart';
 import '../color/custom_color.dart';
 
 class PlanTierSelector extends StatelessWidget {

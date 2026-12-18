@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../pages/User/organization_page/avatar_stack/avatar_stack.dart';
-import '../../providers/User/organization_provider/organization_provider.dart';
-import '../color/custom_color.dart';
+import '../../../pages/organization/organization_page/avatar_stack/avatar_stack.dart';
+import '../../../providers/organizations_provider/organization_provider/organization_provider.dart';
+import '../../color/custom_color.dart';
 
 
 class OrganizationCard extends StatelessWidget {

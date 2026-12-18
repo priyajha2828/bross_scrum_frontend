@@ -1,7 +1,12 @@
 
 
+import 'package:BrossScrum/pages/Admin/inbox/inbox_screen.dart';
+import 'package:BrossScrum/pages/Admin/project/admin_project.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import '../../pages/Admin/goal/admin_goal.dart';
+import '../../pages/Admin/home/admin_home.dart';
+import '../../pages/Admin/team/admin_team.dart';
 import '../color/custom_color.dart';
 
 class AdminNavigationBar extends StatefulWidget {
@@ -16,10 +21,11 @@ class _AdminNavigationBar extends State<AdminNavigationBar> {
   int selectedIndex = 0;
 
   final List<Widget> pages = [
-    // AdminHomeScreen(),
-    // ProjectScreen(),
-    // GoalsScreen(),
-    // TeamssScreen(),
+    AdminHomeScreen(),
+    ProjectsScreen(),
+    GoalsScreen(),
+    TeamsScreen(),
+    InboxScreen(),
 
   ];
 

@@ -200,11 +200,13 @@ class AuthProvider extends ChangeNotifier {
         final accessToken = response.data["data"]["accessToken"] ??
             response.data["data"]["token"];
         final refreshToken = response.data["data"]["refreshToken"];
+        final role = response.data["data"]["user"]["role"];
 
         DioClient.setToken(accessToken);
 
         if (_rememberMe) {
           final pref = await SharedPreferences.getInstance();
+          await pref.setString("role", role);
           await pref.setString("token", accessToken);
 
           if (refreshToken != null) {

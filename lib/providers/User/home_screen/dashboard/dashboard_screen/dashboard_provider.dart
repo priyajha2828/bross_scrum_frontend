@@ -1,5 +1,7 @@
 import 'package:BrossScrum/routes/app_route.dart';
 import 'package:flutter/material.dart';
+import 'package:dio/dio.dart';
+import '../../../../../services/dio_client.dart';
 
 class DashboardModel {
   final String name;
@@ -39,12 +41,9 @@ class ActivityItem {
 }
 
 class DashboardsProvider extends ChangeNotifier {
+  DashboardsProvider() { fetchActivity(); }
 
-  final List<DashboardModel> _dashboards = [
-    const DashboardModel(name: 'Default dashboard', isStarred: true),
-    const DashboardModel(name: 'My Dashboard'),
-    const DashboardModel(name: 'Team Dashboard'),
-  ];
+  final List<DashboardModel> _dashboards = [];
 
   List<DashboardModel> get dashboards => _dashboards;
 
@@ -63,57 +62,31 @@ class DashboardsProvider extends ChangeNotifier {
   final List<Map<String, dynamic>> assignedToMe = [];
 
 
-  final List<ActivityItem> activityItems = [
-    ActivityItem(
-      userInitials: 'PJ',
-      avatarColor: Color(0xFF5B21B6),
-      userName: 'Priya Jha',
-      action: 'created',
-      issueKey: 'SCRUM-10',
-      issueTitle: 'Hiiihiii',
-      issueIcon: Icons.bolt,
-      issueIconColor: Color(0xFFB554E0),
-      issueIconBg: Color(0xFFF3E8FF),
-      date: 'just now',
-      isToday: true,
-      onTap: (context){
-        Navigator.pushNamed(context, AppRoute.scrumscreen);
-      }
-    ),
-    ActivityItem(
-      userInitials: 'PJ',
-      avatarColor: Color(0xFF5B21B6),
-      userName: 'Priya Jha',
-      action: 'created',
-      issueKey: 'SCRUM-9',
-      issueTitle: 'Hhiii',
-      issueIcon: Icons.bolt,
-      issueIconColor: Color(0xFFB554E0),
-      issueIconBg: Color(0xFFF3E8FF),
-      date: 'just now',
-      isToday: true,
-      onTap: (context){
-        Navigator.pushNamed(context, AppRoute.scrumscreen);
-      }
-    ),
-    ActivityItem(
-
-      userInitials: 'PJ',
-      avatarColor: Color(0xFF5B21B6),
-      userName: 'Priya Jha',
-      action: 'created',
-      issueKey: 'SCRUM-7',
-      issueTitle: 'Hii',
-      issueIcon: Icons.bolt,
-      issueIconColor: Color(0xFFB554E0),
-      issueIconBg: Color(0xFFF3E8FF),
-      date: '12 Jun 2026',
-      isToday: false,
-      onTap: (context){
-        Navigator.pushNamed(context, AppRoute.scrumscreen);
-      }
-    ),
-  ];
+  List<ActivityItem> activityItems = [];
 
   String lastRefreshed = 'just now';
+
+  Future<void> fetchActivity() async {
+    try {
+      final response = await DioClient.dio.get('/dashboard/activity');
+      final data = response.data['data'] as List<dynamic>? ?? [];
+      activityItems = data.map<ActivityItem>((e) {
+        final n = e as Map<String, dynamic>;
+        return ActivityItem(
+          userInitials: 'U',
+          avatarColor: const Color(0xFF5B21B6),
+          userName: 'System',
+          action: 'notified',
+          issueKey: '',
+          issueTitle: n['title'] ?? '',
+          issueIcon: Icons.notifications_none_outlined,
+          issueIconColor: const Color(0xFFB554E0),
+          issueIconBg: const Color(0xFFEDE9FE),
+          date: '',
+          isToday: true,
+        );
+      }).toList();
+      notifyListeners();
+    } catch (_) {}
+  }
 }

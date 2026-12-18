@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:dio/dio.dart';
+import '../../../../services/dio_client.dart';
 import '../../../../resources/model/custom_model.dart';
 
 
 
 class AllWorkProvider extends ChangeNotifier {
+  AllWorkProvider() { fetchWorkItems(); }
   // View toggle: true = list, false = grid
   bool _isListView = true;
   bool get isListView => _isListView;
@@ -132,20 +135,22 @@ class AllWorkProvider extends ChangeNotifier {
   }
 
   // Recently viewed work items for search
-  final List<Map<String, dynamic>> recentWorkItems = [
-    {
-      'title': 'Helooo',
-      'subtitle': 'SCRUM-8',
-      'icon': Icons.bookmark_border,
-      'iconBg': const Color(0xFFDCFCE7),
-      'iconColor': const Color(0xFF16A34A),
-    },
-    {
-      'title': 'Hii',
-      'subtitle': 'SCRUM-7',
-      'icon': Icons.bolt,
-      'iconBg': const Color(0xFFF3E8FF),
-      'iconColor': const Color(0xFFB554E0),
-    },
-  ];
+  List<Map<String, dynamic>> recentWorkItems = [];
+
+  Future<void> fetchWorkItems() async {
+    try {
+      final response = await DioClient.dio.get('/issues');
+      final data = response.data['data'] as List<dynamic>? ?? [];
+      recentWorkItems = data.map((e) {
+        final i = e as Map<String, dynamic>;
+        return {
+          'title': i['title'] ?? '',
+          'key': i['issueKey'] ?? '',
+          'status': i['status']?['name'] ?? '',
+          'priority': i['priority'] ?? '',
+        };
+      }).toList();
+      notifyListeners();
+    } catch (_) {}
+  }
 }

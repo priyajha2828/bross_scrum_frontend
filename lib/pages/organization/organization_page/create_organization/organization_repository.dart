@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:math';
-import '../../../../providers/User/organization_provider/create_organization_provider.dart';
+import '../../../../providers/organizations_provider/organization_provider/create_organization_provider.dart';
 import 'organization_enums.dart';
 
 abstract class OrganizationRepository {

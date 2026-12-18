@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../../providers/User/account_screen_provider/settings/settings_provider/settings_provider.dart';
 import '../../../../../providers/User/home_screen/home_screen_provider/home_screen_provider.dart';
 import '../../../../../resources/bottom/custom_bottom.dart';
-import '../../../../../resources/card/custom_card.dart';
+import '../../../../../resources/card/user/custom_card.dart';
 import '../../../../../resources/color/custom_color.dart';
 import '../../../../../resources/text_field/text_field.dart';
 import '../../../../../routes/app_route.dart';
@@ -76,9 +77,18 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHeader() {
+    final settingsProvider = context.watch<SettingsProvider>();
+
+    final bool isDark =
+        Theme.of(context).brightness == Brightness.dark;
+
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+
+        // ==========================================================
+        // PROFILE
+        // ==========================================================
+
         CircleAvatar(
           radius: 20,
           backgroundColor: Colors.cyan[700],
@@ -90,7 +100,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               onPressed: () {
-                Navigator.pushNamed(context, AppRoute.accountscreen);
+                Navigator.pushNamed(
+                  context,
+                  AppRoute.accountscreen,
+                );
               },
               child: const Text(
                 'PJ',
@@ -103,6 +116,59 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+
+        const Spacer(),
+
+        // ==========================================================
+        // THEME CHANGER
+        // ==========================================================
+
+        IconButton(
+          tooltip: isDark
+              ? 'Switch to light mode'
+              : 'Switch to dark mode',
+
+          onPressed: () {
+            settingsProvider.updateTheme(
+              isDark
+                  ? ThemeMode.light
+                  : ThemeMode.dark,
+            );
+          },
+
+          icon: AnimatedSwitcher(
+            duration: const Duration(
+              milliseconds: 250,
+            ),
+
+            transitionBuilder: (child, animation) {
+              return RotationTransition(
+                turns: animation,
+                child: FadeTransition(
+                  opacity: animation,
+                  child: child,
+                ),
+              );
+            },
+
+            child: Icon(
+              isDark
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
+
+              key: ValueKey(isDark),
+
+              size: 24,
+
+              color: CustomColor.textPrimary(context),
+            ),
+          ),
+        ),
+
+        // ==========================================================
+        // ADD BUTTON
+        // ==========================================================
+
         PopupMenuButton<String>(
           icon: Icon(
             Icons.add,
@@ -113,19 +179,25 @@ class _HomeScreenState extends State<HomeScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
+
           onSelected: (value) {
             switch (value) {
               case 'create_work_item':
                 break;
+
               case 'ai_create':
                 break;
+
               case 'photo_library':
                 break;
+
               case 'camera':
                 break;
             }
           },
+
           itemBuilder: (BuildContext context) => [
+
             PopupMenuItem<String>(
               value: 'create_work_item',
               child: Row(
@@ -135,10 +207,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: CustomColor.textPrimary(context),
                     size: 22,
                   ),
+
                   const SizedBox(width: 12),
+
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, AppRoute.create);
+                      Navigator.pushNamed(
+                        context,
+                        AppRoute.create,
+                      );
                     },
                     child: Text(
                       'Create work item',
@@ -151,7 +228,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
+
             const PopupMenuDivider(height: 1),
+
             PopupMenuItem<String>(
               value: 'ai_create',
               child: Row(
@@ -161,7 +240,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: Colors.purple.shade400,
                     size: 22,
                   ),
+
                   const SizedBox(width: 12),
+
                   Text(
                     'Create with AI',
                     style: TextStyle(
@@ -172,6 +253,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
+
             PopupMenuItem<String>(
               value: 'photo_library',
               child: Row(
@@ -181,7 +263,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: CustomColor.textPrimary(context),
                     size: 22,
                   ),
+
                   const SizedBox(width: 12),
+
                   Text(
                     'From photo library',
                     style: TextStyle(
@@ -192,6 +276,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
+
             PopupMenuItem<String>(
               value: 'camera',
               child: Row(
@@ -201,7 +286,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: CustomColor.textPrimary(context),
                     size: 22,
                   ),
+
                   const SizedBox(width: 12),
+
                   Text(
                     'Camera',
                     style: TextStyle(

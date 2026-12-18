@@ -81,7 +81,7 @@ class CustomColor {
 
   // Miscellaneous
   static Color bross_scrum(BuildContext context) =>
-      isDark(context) ? const Color(0xFF4B5563) : const Color(0xFF004D40);
+      isDark(context) ? const Color(0xFFFFFFFF) : const Color(0xFF004D40);
 
   static Color arrowback(BuildContext context) =>
       isDark(context) ? const Color(0xFFF9FAFB) : const Color(0xFF374151);

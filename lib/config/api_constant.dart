@@ -1,7 +1,7 @@
 class ApiConstant {
   ApiConstant._();
 
-  static const String baseUrl = "http://192.168.1.86:3000/api/v1";
+  static const String baseUrl = "http://192.168.16.245:3000/api/v1";
 
   static const String login = "/auth/login";
   static const String signup = "/auth/signup";

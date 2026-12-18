@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../../../providers/User/organization_provider/organization_provider.dart';
-import '../../../../resources/card/organization_card.dart';
+import '../../../../providers/organizations_provider/organization_provider/organization_provider.dart';
+import '../../../../resources/card/organization/organization_card.dart';
 import '../../../../resources/color/custom_color.dart';
 import '../../../../routes/app_route.dart';
 

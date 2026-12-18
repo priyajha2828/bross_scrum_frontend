@@ -1,5 +1,4 @@
 class AppRoute {
-
   static const String intro = "/intro";
   static const String login = "/login";
   static const String signup = "/signup";
@@ -22,12 +21,16 @@ class AppRoute {
   static const String appscreen = "/appscreen";
   static const String create = "/create";
   static const String searchworkscreen = "/searchworkscreen";
- static const String filterscreen = "/filterscreen";
- static const String createspace = "/createspace";
- static const String scrumscreen = "/scrumscreen";
- static const String orgscreen = "/orgscreen";
-  static const String createorgscreen ="/createorgscreen";
+  static const String filterscreen = "/filterscreen";
+  static const String createspace = "/createspace";
+  static const String scrumscreen = "/scrumscreen";
+  static const String orgscreen = "/orgscreen";
+  static const String createorgscreen = "/createorgscreen";
   static const String resetpasswordscreen = "/resetpaswwordscreen";
   static const String adminnavscreen = "/adminnavscreen";
+  static const String teamscreen = "/teamscreen";
+  static const String projectscreen = "/projectscreen";
+  static const String goalscreen = "/goalscreen";
+  static const String inboxscreen = "inboxscreen";
 
 }

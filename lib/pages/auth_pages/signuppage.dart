@@ -48,8 +48,8 @@ class SignUpPage extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Container(
-                                    width: 256,
-                                    height: 50,
+                                    width: 300,
+                                    height: 60,
                                     decoration: const BoxDecoration(
                                       image: DecorationImage(
                                         image: AssetImage(

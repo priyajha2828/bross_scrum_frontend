@@ -1,4 +1,8 @@
 
+import 'package:BrossScrum/pages/Admin/goal/admin_goal.dart';
+import 'package:BrossScrum/pages/Admin/inbox/inbox_screen.dart';
+import 'package:BrossScrum/pages/Admin/project/admin_project.dart';
+import 'package:BrossScrum/pages/Admin/team/admin_team.dart';
 import 'package:BrossScrum/routes/app_route.dart';
 import 'package:flutter/material.dart';
 
@@ -10,7 +14,6 @@ import '../pages/User/account/notification_setting/do_not_disturb/do_not_disturb
 import '../pages/User/account/notification_setting/notification_setting_page/notification_setting.dart';
 import '../pages/User/account/settings/manage_account/manage_account_page.dart';
 import '../pages/User/account/settings/settingsPage/settings.dart';
-import '../pages/User/account/settings/theme/theme_page.dart';
 import '../pages/User/account/settings/theme/theme_page.dart';
 import '../pages/User/home_screen/all_work/filter_screen/filter_screen.dart';
 import '../pages/User/home_screen/all_work/search_work_screen/search_screen.dart';
@@ -24,13 +27,13 @@ import '../pages/User/home_screen/notifications/notifications_page.dart';
 import '../pages/User/home_screen/spaces/create_space screen/create_space_screen.dart';
 import '../pages/User/home_screen/spaces/spaces_screen/spaces_screen.dart';
 import '../pages/User/intro/intro_page.dart';
-import '../pages/User/organization_page/create_organization/create_organization.dart';
-import '../pages/User/organization_page/organization_screen/organization_screen.dart';
 import '../pages/auth_pages/loginpage.dart';
 import '../pages/auth_pages/otp_page.dart';
 import '../pages/auth_pages/recovery_page.dart';
 import '../pages/auth_pages/reset_password_page.dart';
 import '../pages/auth_pages/signuppage.dart';
+import '../pages/organization/organization_page/create_organization/create_organization.dart';
+import '../pages/organization/organization_page/organization_screen/organization_screen.dart';
 import '../resources/navigation/admin_navigation_bar.dart';
 import '../resources/navigation/bottom_navi_bar.dart';
 
@@ -98,6 +101,14 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_)=> ResetPasswordPage());
       case AppRoute.adminnavscreen:
         return MaterialPageRoute(builder: (_)=>AdminNavigationBar());
+      case AppRoute.teamscreen:
+        return MaterialPageRoute(builder: (_)=>TeamsScreen());
+      case AppRoute.goalscreen:
+        return MaterialPageRoute(builder: (_)=>GoalsScreen());
+      case AppRoute.projectscreen:
+        return MaterialPageRoute(builder: (_)=>ProjectsScreen());
+      case AppRoute.inboxscreen:
+        return MaterialPageRoute(builder: (_)=>InboxScreen());
         default:
           return _errorRoute();
     }

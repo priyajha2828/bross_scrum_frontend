@@ -21,7 +21,7 @@ class CreateProvider extends ChangeNotifier {
   bool _showMore = false;
 
   String _selectedApp = 'app1';
-  final List<String> _appList = ['app1', 'app2'];
+  final List<String> _appList = [];
 
   final TextEditingController _labelsController = TextEditingController();
   TextEditingController get labelsController => _labelsController;

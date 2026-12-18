@@ -4,8 +4,10 @@ import 'package:BrossScrum/services/org_service.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../pages/User/organization_page/create_organization/organization_enums.dart';
-import '../../../pages/User/organization_page/create_organization/organization_repository.dart';
+import '../../../pages/organization/organization_page/create_organization/organization_enums.dart';
+import '../../../pages/organization/organization_page/create_organization/organization_repository.dart';
+
+
 
 
 

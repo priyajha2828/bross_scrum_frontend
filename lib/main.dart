@@ -1,5 +1,10 @@
 
 import 'package:BrossScrum/pages/auth_pages/splash_screen.dart';
+import 'package:BrossScrum/providers/Admin/goal_provider/goal-provider.dart';
+import 'package:BrossScrum/providers/Admin/home_provider/home_provider.dart';
+import 'package:BrossScrum/providers/Admin/inbox_provider/inbox_provider.dart';
+import 'package:BrossScrum/providers/Admin/project_provider/project_provider.dart';
+import 'package:BrossScrum/providers/Admin/team_provider/team_provider.dart';
 import 'package:BrossScrum/providers/User/account_screen_provider/account_screen/account_screen_provider.dart';
 import 'package:BrossScrum/providers/User/account_screen_provider/feedback/feedback_page_provider.dart';
 import 'package:BrossScrum/providers/User/account_screen_provider/invite_people/invite_people_provider.dart';
@@ -18,10 +23,10 @@ import 'package:BrossScrum/providers/User/home_screen/home_screen_provider/home_
 import 'package:BrossScrum/providers/User/home_screen/notifications/notification_provider.dart';
 import 'package:BrossScrum/providers/User/home_screen/spaces/space_provider.dart';
 import 'package:BrossScrum/providers/User/intro/intro_provider.dart';
-import 'package:BrossScrum/providers/User/organization_provider/create_organization_provider.dart';
-import 'package:BrossScrum/providers/User/organization_provider/organization_provider.dart';
 import 'package:BrossScrum/providers/User/splash_provider/splash_screen_provider.dart';
 import 'package:BrossScrum/providers/auth_provider/auth_provider.dart';
+import 'package:BrossScrum/providers/organizations_provider/organization_provider/create_organization_provider.dart';
+import 'package:BrossScrum/providers/organizations_provider/organization_provider/organization_provider.dart';
 import 'package:BrossScrum/routes/route_generator.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -60,6 +65,11 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => CalenderProvider()),
         ChangeNotifierProvider(create: (_) => OrganizationProvider()),
         ChangeNotifierProvider(create: (_) => CreateOrganizationProvider()),
+        ChangeNotifierProvider(create: (_)=> AdminHomeProvider()),
+        ChangeNotifierProvider(create: (_)=> GoalProvider()),
+        ChangeNotifierProvider(create: (_)=> ProjectProvider()),
+        ChangeNotifierProvider(create: (_)=>TeamProvider()),
+        ChangeNotifierProvider(create: (_)=>InboxProvider()),
       ],
       child: const MyApp(),
     ),

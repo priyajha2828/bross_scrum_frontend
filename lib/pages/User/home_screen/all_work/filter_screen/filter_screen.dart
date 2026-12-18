@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../../../providers/User/home_screen/all_work/all_work_provider.dart';
 import '../../../../../resources/color/custom_color.dart';
 import '../../../../../routes/app_route.dart';
-import '../../../../../resources/card/custom_card.dart';
+import '../../../../../resources/card/user/custom_card.dart';
 
 
 class FiltersScreen extends StatelessWidget {

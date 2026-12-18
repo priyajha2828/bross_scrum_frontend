@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-
+import 'package:dio/dio.dart';
 import '../../../../resources/color/custom_color.dart';
 import '../../../../routes/app_route.dart';
+import '../../../../services/dio_client.dart';
 
 class SpaceModel {
   final String name;
@@ -22,28 +23,8 @@ class SpaceModel {
 }
 
 class SpacesProvider extends ChangeNotifier {
-  final List<SpaceModel> _spaces = [
-    SpaceModel(
-      name: 'App 2',
-      subtitle: 'A2',
-      icon: Icons.dashboard_outlined,
-      iconColor: Colors.amber.shade900,
-      isStarred: true,
-      onTap: (context){
-        Navigator.pushNamed(context, AppRoute.appscreen);
-      }
-    ),
-    SpaceModel(
-      name: 'app1',
-      subtitle: 'SCRUM',
-      icon: Icons.album_outlined,
-      iconColor:Colors.purple.shade600 ,
-      isStarred: false,
-      onTap: (context){
-        Navigator.pushNamed(context, AppRoute.appscreen);
-      }
-    ),
-  ];
+  SpacesProvider() { fetchSpaces(); }
+  final List<SpaceModel> _spaces = [];
 
   String _searchQuery = '';
 
@@ -71,5 +52,24 @@ class SpacesProvider extends ChangeNotifier {
   void toggleStar(SpaceModel space) {
     space.isStarred = !space.isStarred;
     notifyListeners();
+  }
+
+  Future<void> fetchSpaces() async {
+    try {
+      final response = await DioClient.dio.get('/spaces');
+      final data = response.data['data'] as List<dynamic>? ?? [];
+      _spaces
+        ..clear()
+        ..addAll(data.map((e) {
+          final t = e as Map<String, dynamic>;
+          return SpaceModel(
+            name: t['name'] ?? '',
+            subtitle: t['description'] ?? '',
+            icon: Icons.groups_outlined,
+            iconColor: Colors.blue,
+          );
+        }));
+      notifyListeners();
+    } catch (_) {}
   }
 }

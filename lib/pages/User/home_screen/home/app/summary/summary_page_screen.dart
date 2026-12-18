@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../providers/User/home_screen/app/SummaryPage/summary_page_provider.dart';
 import '../../../../../../resources/banner/custom_banner.dart';
-import '../../../../../../resources/card/custom_card.dart';
+import '../../../../../../resources/card/user/custom_card.dart';
 
 
 class SummaryPageScreen extends StatefulWidget {
